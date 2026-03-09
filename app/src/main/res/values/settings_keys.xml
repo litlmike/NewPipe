@@ -426,6 +426,8 @@
     <string name="last_download_type_audio_key">last_dl_type_audio</string>
     <string name="last_download_type_subtitle_key">last_dl_type_subtitle</string>
 
+    <string name="skip_download_dialog_key">skip_download_dialog</string>
+
     <string name="downloads_storage_ask">downloads_storage_ask</string>
     <string name="storage_use_saf">storage_use_saf</string>
 

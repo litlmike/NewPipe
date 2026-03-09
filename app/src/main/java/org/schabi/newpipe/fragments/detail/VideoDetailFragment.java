@@ -67,6 +67,7 @@ import org.schabi.newpipe.App;
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.database.stream.model.StreamEntity;
 import org.schabi.newpipe.databinding.FragmentVideoDetailBinding;
+import org.schabi.newpipe.download.DirectDownloadHelper;
 import org.schabi.newpipe.download.DownloadDialog;
 import org.schabi.newpipe.error.ErrorInfo;
 import org.schabi.newpipe.error.ErrorUtil;
@@ -1689,6 +1690,11 @@ public final class VideoDetailFragment
         }
 
         try {
+            // One-click download: skip the dialog if enabled in settings
+            if (DirectDownloadHelper.isEnabled(activity)
+                    && DirectDownloadHelper.startDownload(activity, currentInfo)) {
+                return;
+            }
             final DownloadDialog downloadDialog = new DownloadDialog(activity, currentInfo);
             downloadDialog.show(activity.getSupportFragmentManager(), "downloadDialog");
         } catch (final Exception e) {

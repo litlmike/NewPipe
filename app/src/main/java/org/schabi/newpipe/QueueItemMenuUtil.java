@@ -11,6 +11,7 @@ import android.widget.PopupMenu;
 import androidx.fragment.app.FragmentManager;
 
 import org.schabi.newpipe.database.stream.model.StreamEntity;
+import org.schabi.newpipe.download.DirectDownloadHelper;
 import org.schabi.newpipe.download.DownloadDialog;
 import org.schabi.newpipe.local.dialog.PlaylistDialog;
 import org.schabi.newpipe.player.playqueue.PlayQueue;
@@ -80,6 +81,11 @@ public final class QueueItemMenuUtil {
             } else if (itemId == R.id.menu_item_download) {
                 fetchStreamInfoAndSaveToDatabase(context, item.getServiceId(), item.getUrl(),
                         info -> {
+                            // One-click download: skip the dialog if enabled
+                            if (DirectDownloadHelper.isEnabled(context)
+                                    && DirectDownloadHelper.startDownload(context, info)) {
+                                return;
+                            }
                             final DownloadDialog downloadDialog = new DownloadDialog(context,
                                     info);
                             downloadDialog.show(fragmentManager, "downloadDialog");
